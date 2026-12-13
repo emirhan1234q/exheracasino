@@ -6,7 +6,230 @@
 <title>EXHERA UNIVERSE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090711;color:white;font-family:Arial}
+body<style>
+#exh-olympus {
+  background: radial-gradient(circle at top,#493078,#100b20 65%);
+  color: white;
+  padding: 22px;
+  border-radius: 20px;
+  max-width: 850px;
+  margin: 30px auto;
+  font-family: Arial,sans-serif;
+  text-align: center;
+  border: 2px solid #bd91ff;
+  box-shadow: 0 0 30px #873cff66;
+}
+#exh-olympus h2 {
+  color: #ffd76a;
+  font-size: 30px;
+  text-shadow: 0 0 15px #ffb300;
+}
+#exh-olympus .subtitle {color:#d8c4ff}
+#exh-olympus .balance {
+  background:#171027;
+  padding:12px;
+  border-radius:12px;
+  margin:15px 0;
+  color:#ffe28a;
+  font-weight:bold;
+}
+#exh-olympus .grid {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:7px;
+  margin:20px auto;
+}
+#exh-olympus .cell {
+  background:linear-gradient(145deg,#68439b,#24143c);
+  border:1px solid #d3aaff;
+  border-radius:10px;
+  min-height:65px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  box-shadow:inset 0 0 12px #fff2;
+}
+#exh-olympus button {
+  background:linear-gradient(90deg,#ffbd45,#ffe9a2);
+  color:#321b48;
+  border:0;
+  border-radius:30px;
+  padding:14px 35px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#exh-olympus button:disabled {opacity:.5}
+#exh-olympus .result {
+  min-height:35px;
+  margin:15px 0;
+  color:#ffe28a;
+  font-weight:bold;
+}
+#exh-olympus .info {font-size:13px;color:#cbb8e7}
+#exh-olympus .lightning {animation:exhflash .5s infinite alternate}
+@keyframes exhflash {
+  from {text-shadow:0 0 5px white}
+  to {text-shadow:0 0 25px #ffe45c,0 0 40px #a66aff}
+}
+@media(max-width:500px) {
+  #exh-olympus {padding:12px}
+  #exh-olympus .cell {min-height:48px;font-size:23px}
+  #exh-olympus .grid {gap:4px}
+}
+</style>
+
+<section id="exh-olympus">
+  <h2 class="lightning">⚡ OLYMPUS THUNDER ⚡</h2>
+  <p class="subtitle">EXHERA ORIGINAL SLOT</p>
+
+  <div class="balance">
+    SANAL PUAN: <span id="exh-points">1000</span>
+  </div>
+
+  <div class="grid" id="exh-grid"></div>
+
+  <p class="info">Döndürme maliyeti: 10 sanal puan</p>
+  <button id="exh-spin" onclick="exhSpin()">⚡ DÖNDÜR</button>
+
+  <div class="result" id="exh-result">
+    Zeus'un gücünü keşfet!
+  </div>
+
+  <p class="info">
+    Bu oyun yalnızca eğlence amaçlıdır. Gerçek para kullanılmaz.
+  </p>
+</section>
+
+<script>
+(function(){
+  const symbols = ["⚡","💎","👑","🏛️","🔱","🌩️","⭐","🔥"];
+  const grid = document.getElementById("exh-grid");
+  const pointsText = document.getElementById("exh-points");
+  const result = document.getElementById("exh-result");
+  const button = document.getElementById("exh-spin");
+
+  let points = Number(localStorage.getItem("exh_olympus_points"));
+  if (!Number.isFinite(points) || points < 0) points = 1000;
+
+  function save(){
+    localStorage.setItem("exh_olympus_points",points);
+    pointsText.textContent = points;
+  }
+
+  function randomSymbol(){
+    return symbols[Math.floor(Math.random()*symbols.length)];
+  }
+
+  function draw(board){
+    grid.innerHTML = "";
+    board.forEach((symbol)=>{
+      const cell=document.createElement("div");
+      cell.className="cell";
+      cell.textContent=symbol;
+      grid.appendChild(cell);
+    });
+  }
+
+  function makeBoard(){
+    return Array.from({length:30},randomSymbol);
+  }
+
+  function findMatches(board){
+    const counts={};
+    board.forEach(s=>counts[s]=(counts[s]||0)+1);
+
+    let best=null;
+    Object.keys(counts).forEach(s=>{
+      if(counts[s]>=8 && (!best || counts[s]>best.count)){
+        best={symbol:s,count:counts[s]};
+      }
+    });
+    return best;
+  }
+
+  function tumble(board,symbol){
+    let removed=0;
+    const next=board.map(s=>{
+      if(s===symbol){
+        removed++;
+        return null;
+      }
+      return s;
+    });
+
+    for(let col=0;col<6;col++){
+      const values=[];
+      for(let row=4;row>=0;row--){
+        const index=row*6+col;
+        if(next[index]!==null) values.push(next[index]);
+      }
+      while(values.length<5) values.push(randomSymbol());
+
+      for(let row=4;row>=0;row--){
+        next[row*6+col]=values[4-row];
+      }
+    }
+    return {board:next,removed};
+  }
+
+  window.exhSpin=async function(){
+    if(points<10){
+      result.textContent="Yeterli sanal puanın yok!";
+      return;
+    }
+
+    button.disabled=true;
+    points-=10;
+    save();
+    result.textContent="⚡ Zeus makaraları döndürüyor...";
+    
+    let board=makeBoard();
+    draw(board);
+
+    await new Promise(r=>setTimeout(r,700));
+
+    let total=0;
+    let multiplier=1;
+    let cascades=0;
+
+    while(cascades<4){
+      const match=findMatches(board);
+      if(!match) break;
+
+      cascades++;
+      multiplier*=cascades;
+      const reward=match.count*5*multiplier;
+      total+=reward;
+
+      result.textContent=
+        "⚡ "+match.symbol+" eşleşmesi! x"+multiplier+
+        " | +"+reward+" sanal puan";
+
+      const changed=tumble(board,match.symbol);
+      board=changed.board;
+      draw(board);
+
+      await new Promise(r=>setTimeout(r,650));
+    }
+
+    if(total>0){
+      points+=total;
+      result.innerHTML="🏆 ZEUS'UN GÜCÜ! +"+total+
+        " sanal puan kazandın!";
+    }else{
+      result.textContent="Bu turda eşleşme olmadı. Tekrar dene!";
+    }
+
+    save();
+    button.disabled=false;
+  };
+
+  save();
+  draw(makeBoard());
+})();
+</script>{margin:0;background:#090711;color:white;font-family:Arial}
 header{padding:20px;background:#171023;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
 .logo{font-size:26px;font-weight:bold;color:#c77dff;letter-spacing:3px}
 button,select,input{padding:12px;border:0;border-radius:10px}
