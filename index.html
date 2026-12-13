@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXHERA CASINO</title>
+<style>
+body {
+ margin:0;
+ background:#090711;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+}
+header {
+ padding:25px;
+ background:#170c25;
+ font-size:27px;
+ font-weight:bold;
+ color:#d58aff;
+ letter-spacing:3px;
+}
+h1 {
+ margin-top:65px;
+ color:#d58aff;
+ font-size:40px;
+}
+p {color:#c8b6d8}
+.card {
+ background:#1c112b;
+ border:1px solid #a64dff;
+ border-radius:20px;
+ padding:25px;
+ margin:30px auto;
+ max-width:400px;
+}
+.slots {
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ margin:30px 0;
+}
+.slot {
+ background:white;
+ color:#222;
+ font-size:45px;
+ padding:15px;
+ border-radius:12px;
+}
+button {
+ background:linear-gradient(90deg,#8b35ff,#ed42d6);
+ border:0;
+ padding:15px 25px;
+ border-radius:12px;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+}
+#result {margin-top:20px;color:#e4a5ff}
+</style>
+</head>
+<body>
+
+<header>EXHERA CASINO</header>
+
+<h1>NEON SLOTS</h1>
+<p>EXHERA eğlence dünyasına hoş geldin!</p>
+
+<div class="card">
+<h2>🎰 Slot Makinesi</h2>
+<p>Sanal puan: <span id="balance">1000</span></p>
+
+<div class="slots">
+<div class="slot" id="a">🍒</div>
+<div class="slot" id="b">⭐</div>
+<div class="slot" id="c">💎</div>
+</div>
+
+<button onclick="play()">ÇEVİR</button>
+<p id="result">Bol şans!</p>
+</div>
+
+<script>
+let balance=1000;
+const icons=["🍒","⭐","💎","🍋","🔔","7️⃣"];
+
+function play(){
+ if(balance<50){
+ document.getElementById("result").innerText="Puanın bitti!";
+ return;
+ }
+
+ balance-=50;
+
+ let x=icons[Math.floor(Math.random()*6)];
+ let y=icons[Math.floor(Math.random()*6)];
+ let z=icons[Math.floor(Math.random()*6)];
+
+ document.getElementById("a").innerText=x;
+ document.getElementById("b").innerText=y;
+ document.getElementById("c").innerText=z;
+
+ let win=0;
+
+ if(x===y && y===z) win=500;
+ else if(x===y || y===z || x===z) win=100;
+
+ balance+=win;
+
+ document.getElementById("balance").innerText=balance;
+ document.getElementById("result").innerText=
+ win ? win+" sanal puan kazandın!" : "Bu turda kazanamadın.";
+}
+</script>
+
+</body>
+</html>
