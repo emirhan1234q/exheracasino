@@ -2,462 +2,631 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EXHERA UNIVERSE</title>
+
 <style>
 *{box-sizing:border-box}
-body<script>
-localStorage.setItem("exh_olympus_points", "1000");
-</script><style>
-#exh-olympus {
-  background: radial-gradient(circle at top,#493078,#100b20 65%);
-  color: white;
-  padding: 22px;
-  border-radius: 20px;
-  max-width: 850px;
-  margin: 30px auto;
-  font-family: Arial,sans-serif;
-  text-align: center;
-  border: 2px solid #bd91ff;
-  box-shadow: 0 0 30px #873cff66;
+body{
+ margin:0;background:#090713;color:white;
+ font-family:Arial,sans-serif;
 }
-#exh-olympus h2 {
-  color: #ffd76a;
-  font-size: 30px;
-  text-shadow: 0 0 15px #ffb300;
+header{
+ padding:25px 15px;text-align:center;
+ background:linear-gradient(120deg,#180d32,#54228b,#170d30);
+ border-bottom:2px solid #a76aff;
 }
-#exh-olympus .subtitle {color:#d8c4ff}
-#exh-olympus .balance {
-  background:#171027;
-  padding:12px;
-  border-radius:12px;
-  margin:15px 0;
-  color:#ffe28a;
-  font-weight:bold;
+header h1{color:#e3c0ff;font-size:34px;margin:5px}
+header p{color:#cbb3e8}
+.balance{
+ background:#211438;border:1px solid #a76aff;
+ padding:15px;text-align:center;margin:15px;
+ border-radius:14px;color:#ffe28a;font-weight:bold;
 }
-#exh-olympus .grid {
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:7px;
-  margin:20px auto;
+nav{
+ display:flex;gap:8px;overflow-x:auto;padding:10px;
 }
-#exh-olympus .cell {
-  background:linear-gradient(145deg,#68439b,#24143c);
-  border:1px solid #d3aaff;
-  border-radius:10px;
-  min-height:65px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:30px;
-  box-shadow:inset 0 0 12px #fff2;
+nav button,.btn{
+ border:0;border-radius:10px;padding:12px 16px;
+ background:#7039a8;color:white;font-weight:bold;
+ cursor:pointer;white-space:nowrap;
 }
-#exh-olympus button {
-  background:linear-gradient(90deg,#ffbd45,#ffe9a2);
-  color:#321b48;
-  border:0;
-  border-radius:30px;
-  padding:14px 35px;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
+nav button:hover,.btn:hover{background:#9958dc}
+main{max-width:1100px;margin:auto;padding:12px}
+.section{
+ background:#171126;border:1px solid #382454;
+ border-radius:16px;padding:18px;margin:15px 0;
 }
-#exh-olympus button:disabled {opacity:.5}
-#exh-olympus .result {
-  min-height:35px;
-  margin:15px 0;
-  color:#ffe28a;
-  font-weight:bold;
+h2{color:#e4c3ff}
+input,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #8051aa;background:#0f0b19;
+ color:white;margin:8px 0;
 }
-#exh-olympus .info {font-size:13px;color:#cbb8e7}
-#exh-olympus .lightning {animation:exhflash .5s infinite alternate}
-@keyframes exhflash {
-  from {text-shadow:0 0 5px white}
-  to {text-shadow:0 0 25px #ffe45c,0 0 40px #a66aff}
+.hidden{display:none!important}
+#slot{
+ background:radial-gradient(circle at top,#57328a,#130c22 70%);
+ border:2px solid #c49aff;
+ box-shadow:0 0 25px #9b52ff55;
 }
-@media(max-width:500px) {
-  #exh-olympus {padding:12px}
-  #exh-olympus .cell {min-height:48px;font-size:23px}
-  #exh-olympus .grid {gap:4px}
+.slot-title{text-align:center;color:#ffdf85;font-size:27px}
+.slot-grid{
+ display:grid;grid-template-columns:repeat(6,1fr);
+ gap:6px;margin:20px 0;
 }
-</style>
-
-<section id="exh-olympus">
-  <h2 class="lightning">⚡ OLYMPUS THUNDER ⚡</h2>
-  <p class="subtitle">EXHERA ORIGINAL SLOT</p>
-
-  <div class="balance">
-    SANAL PUAN: <span id="exh-points">1000</span>
-  </div>
-
-  <div class="grid" id="exh-grid"></div>
-
-  <p class="info">Döndürme maliyeti: 10 sanal puan</p>
-  <button id="exh-spin" onclick="exhSpin()">⚡ DÖNDÜR</button>
-
-  <div class="result" id="exh-result">
-    Zeus'un gücünü keşfet!
-  </div>
-
-  <p class="info">
-    Bu oyun yalnızca eğlence amaçlıdır. Gerçek para kullanılmaz.
-  </p>
-</section>
-
-<script>
-(function(){
-  const symbols = ["⚡","💎","👑","🏛️","🔱","🌩️","⭐","🔥"];
-  const grid = document.getElementById("exh-grid");
-  const pointsText = document.getElementById("exh-points");
-  const result = document.getElementById("exh-result");
-  const button = document.getElementById("exh-spin");
-
-  let points = Number(localStorage.getItem("exh_olympus_points"));
-  if (!Number.isFinite(points) || points < 0) points = 1000;
-
-  function save(){
-    localStorage.setItem("exh_olympus_points",points);
-    pointsText.textContent = points;
-  }
-
-  function randomSymbol(){
-    return symbols[Math.floor(Math.random()*symbols.length)];
-  }
-
-  function draw(board){
-    grid.innerHTML = "";
-    board.forEach((symbol)=>{
-      const cell=document.createElement("div");
-      cell.className="cell";
-      cell.textContent=symbol;
-      grid.appendChild(cell);
-    });
-  }
-
-  function makeBoard(){
-    return Array.from({length:30},randomSymbol);
-  }
-
-  function findMatches(board){
-    const counts={};
-    board.forEach(s=>counts[s]=(counts[s]||0)+1);
-
-    let best=null;
-    Object.keys(counts).forEach(s=>{
-      if(counts[s]>=8 && (!best || counts[s]>best.count)){
-        best={symbol:s,count:counts[s]};
-      }
-    });
-    return best;
-  }
-
-  function tumble(board,symbol){
-    let removed=0;
-    const next=board.map(s=>{
-      if(s===symbol){
-        removed++;
-        return null;
-      }
-      return s;
-    });
-
-    for(let col=0;col<6;col++){
-      const values=[];
-      for(let row=4;row>=0;row--){
-        const index=row*6+col;
-        if(next[index]!==null) values.push(next[index]);
-      }
-      while(values.length<5) values.push(randomSymbol());
-
-      for(let row=4;row>=0;row--){
-        next[row*6+col]=values[4-row];
-      }
-    }
-    return {board:next,removed};
-  }
-
-  window.exhSpin=async function(){
-    if(points<10){
-      result.textContent="Yeterli sanal puanın yok!";
-      return;
-    }
-
-    button.disabled=true;
-    points-=10;
-    save();
-    result.textContent="⚡ Zeus makaraları döndürüyor...";
-    
-    let board=makeBoard();
-    draw(board);
-
-    await new Promise(r=>setTimeout(r,700));
-
-    let total=0;
-    let multiplier=1;
-    let cascades=0;
-
-    while(cascades<4){
-      const match=findMatches(board);
-      if(!match) break;
-
-      cascades++;
-      multiplier*=cascades;
-      const reward=match.count*5*multiplier;
-      total+=reward;
-
-      result.textContent=
-        "⚡ "+match.symbol+" eşleşmesi! x"+multiplier+
-        " | +"+reward+" sanal puan";
-
-      const changed=tumble(board,match.symbol);
-      board=changed.board;
-      draw(board);
-
-      await new Promise(r=>setTimeout(r,650));
-    }
-
-    if(total>0){
-      points+=total;
-      result.innerHTML="🏆 ZEUS'UN GÜCÜ! +"+total+
-        " sanal puan kazandın!";
-    }else{
-      result.textContent="Bu turda eşleşme olmadı. Tekrar dene!";
-    }
-
-    save();
-    button.disabled=false;
-  };
-
-  save();
-  draw(makeBoard());
-})();
-</script>{margin:0;background:#090711;color:white;font-family:Arial}
-header{padding:20px;background:#171023;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.logo{font-size:26px;font-weight:bold;color:#c77dff;letter-spacing:3px}
-button,select,input{padding:12px;border:0;border-radius:10px}
-button{background:#922eff;color:white;font-weight:bold;cursor:pointer}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{padding:35px 20px;border-radius:20px;background:linear-gradient(120deg,#37135d,#130d25);border:1px solid #7136a0}
-.hero h1{font-size:38px;margin:10px 0}
-.balance,.filters{background:#171223;padding:18px;border-radius:15px;margin:18px 0}
-.balance strong{font-size:26px;color:#d39aff}
-input,select{background:#282036;color:white;margin:5px;max-width:100%}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
-.game{background:#171223;padding:17px;border:1px solid #342347;border-radius:15px;text-align:center}
-.game .icon{font-size:35px}
-.game h3{font-size:16px}
-.game p{font-size:12px;color:#aaa}
-.game button{width:100%}
-.status{color:#d29bff;font-size:12px}
-.panel{display:none;background:#171223;padding:20px;border-radius:15px;margin-top:20px;text-align:center}
-#memoryBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:20px auto}
-.card{background:#38234e;padding:18px;font-size:24px;border-radius:8px;cursor:pointer}
-footer{text-align:center;padding:30px;color:#9989a8}
+.slot-cell{
+ min-height:65px;display:flex;align-items:center;
+ justify-content:center;font-size:29px;
+ border-radius:10px;
+ background:linear-gradient(145deg,#7149a0,#241536);
+ border:1px solid #d1a7ff;
+}
+.slot-cell.win{animation:flash .35s infinite alternate}
+@keyframes flash{
+ from{box-shadow:0 0 3px #fff}
+ to{box-shadow:0 0 20px #ffdc69}
+}
+.spin{
+ display:block;margin:15px auto;
+ padding:16px 40px;border:0;border-radius:30px;
+ background:linear-gradient(90deg,#ffc34e,#fff0a3);
+ color:#321b43;font-weight:bold;font-size:18px;
+ cursor:pointer;
+}
+.spin:disabled{opacity:.5}
+.result{text-align:center;min-height:30px;color:#ffe28a}
+.games{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+ gap:10px;margin-top:15px;
+}
+.game{
+ background:#25183a;padding:13px;border-radius:10px;
+ border:1px solid #533574;text-align:center;
+}
+.game small{color:#c5aadf}
+.card{
+ background:#281b3e;padding:15px;border-radius:12px;
+ text-align:center;margin:8px 0;
+}
+.memory-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:8px;margin-top:15px;
+}
+.memory-card{
+ min-height:65px;background:#68409b;
+ border:0;border-radius:10px;font-size:26px;color:white;
+ cursor:pointer;
+}
+footer{text-align:center;padding:25px;color:#9583a9}
+@media(max-width:500px){
+ .slot-cell{min-height:48px;font-size:23px}
+ header h1{font-size:28px}
+ .section{padding:13px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">EXHERA</div>
-<button onclick="profile()">PROFİL</button>
+<h1>💜 EXHERA UNIVERSE</h1>
+<p>Oyun dünyana hoş geldin</p>
 </header>
-<main>
-<section class="hero">
-<p>WELCOME TO EXHERA UNIVERSE</p>
-<h1>1000 OYUNLUK EVREN</h1>
-<p>Keşfet. Oyna. Eğlen. Kendi EXHERA maceranı başlat.</p>
-<button onclick="document.getElementById('catalog').scrollIntoView()">OYUNLARI KEŞFET</button>
-</section>
 
 <div class="balance">
-SANAL PUANIN<br><strong id="points">1000</strong> P
-<br><br><button onclick="daily()">GÜNLÜK 100 PUAN</button>
+💎 SANAL PUANIN: <span id="balance">1000</span>
 </div>
 
-<h2>🎮 Oyun Kataloğu</h2>
-<div class="filters" id="catalog">
-<input id="search" placeholder="Oyun ara..." oninput="render()">
-<select id="category" onchange="render()">
-<option value="Tümü">Tüm kategoriler</option>
-<option>Slot</option><option>Hafıza</option><option>Bulmaca</option>
-<option>Refleks</option><option>Tahmin</option><option>Kart</option>
-<option>Zar</option><option>Macera</option>
-</select>
-<p id="count"></p>
+<nav>
+<button onclick="show('home')">Ana Sayfa</button>
+<button onclick="show('slot')">⚡ Olympus Slot</button>
+<button onclick="show('memory')">Hafıza</button>
+<button onclick="show('guess')">Sayı Avı</button>
+<button onclick="show('reflex')">Refleks</button>
+<button onclick="show('catalog')">1.000 Oyun</button>
+</nav>
+
+<main>
+
+<section id="home" class="section">
+<h2>EXHERA'ya Hoş Geldin!</h2>
+<p>Yeni oyunları keşfet, görevleri tamamla ve sanal puanlarını kullan.</p>
+<div class="card">
+<h3>🎁 Günlük Ödül</h3>
+<p>Her gün 100 sanal puan kazan.</p>
+<button class="btn" onclick="dailyBonus()">Ödülü Al</button>
+<p id="daily-message"></p>
 </div>
+<div class="card">
+<h3>⚡ OLYMPUS THUNDER</h3>
+<p>Zeus'un gücünü keşfet!</p>
+<button class="btn" onclick="show('slot')">Oyuna Git</button>
+</div>
+</section>
 
-<div class="games" id="games"></div>
+<section id="slot" class="section hidden">
+<h2 class="slot-title">⚡ EXHERA OLYMPUS THUNDER ⚡</h2>
+<p style="text-align:center">Zeus'un gücü seninle olsun!</p>
 
-<div class="panel" id="memory">
+<div class="slot-grid" id="slot-grid"></div>
+
+<p style="text-align:center;color:#ffe28a">
+Döndürme maliyeti: 10 sanal puan
+</p>
+
+<button class="spin" id="spin-button" onclick="spinSlot()">
+⚡ DÖNDÜR
+</button>
+
+<div class="result" id="slot-result">
+Makaraları döndürmeye hazır mısın?
+</div>
+</section>
+
+<section id="memory" class="section hidden">
 <h2>🧠 Hafıza Ustası</h2>
-<div id="memoryBoard"></div>
-<p id="memoryStatus"></p>
-<button onclick="startMemory()">YENİDEN OYNA</button>
-</div>
+<p>Aynı sembolleri eşleştir. Tamamlayınca 30 puan kazan.</p>
+<div class="memory-grid" id="memory-grid"></div>
+<p id="memory-result" class="result"></p>
+<button class="btn" onclick="startMemory()">Yeniden Başlat</button>
+</section>
 
-<div class="panel" id="guess">
+<section id="guess" class="section hidden">
 <h2>🔢 Sayı Avı</h2>
 <p>1 ile 10 arasında bir sayı tahmin et.</p>
-<input id="guessInput" type="number" min="1" max="10">
-<button onclick="checkGuess()">TAHMİN ET</button>
-<p id="guessStatus"></p>
-</div>
+<input id="guess-input" type="number" min="1" max="10" placeholder="Tahminin">
+<button class="btn" onclick="guessNumber()">Tahmin Et</button>
+<p id="guess-result" class="result"></p>
+</section>
 
-<div class="panel" id="reflex">
+<section id="reflex" class="section hidden">
 <h2>⚡ Refleks Arenası</h2>
-<p id="reflexStatus">Başlat'a bas ve yeşili bekle.</p>
-<button id="reflexButton" onclick="reflexClick()">BAŞLAT</button>
-</div>
+<p>Başlat'a bas. Yeşil olduğunda hemen tıkla!</p>
+<button class="btn" id="reflex-button" onclick="reflexStart()">Başlat</button>
+<p id="reflex-result" class="result"></p>
+</section>
 
-<div class="panel" id="profile">
-<h2>👤 EXHERA PROFİLİ</h2>
-<p>Sanal puanın: <strong id="profilePoints"></strong></p>
-<p>Oyun kataloğu: 1000 oyun</p>
-</div>
+<section id="catalog" class="section hidden">
+<h2>🎮 EXHERA Oyun Kataloğu</h2>
+<p>Toplam 1.000 oyun başlığı.</p>
+<input id="search" placeholder="Oyun ara..." oninput="renderCatalog()">
+<select id="category" onchange="renderCatalog()">
+<option value="Hepsi">Tüm Kategoriler</option>
+<option>Slot</option>
+<option>Hafıza</option>
+<option>Bulmaca</option>
+<option>Refleks</option>
+<option>Tahmin</option>
+<option>Kart</option>
+<option>Zar</option>
+<option>Macera</option>
+</select>
+<div id="game-count"></div>
+<div class="games" id="games"></div>
+</section>
+
 </main>
-<footer>EXHERA UNIVERSE © 2026<br>Sadece sanal puan ve eğlence amaçlıdır.</footer>
+
+<footer>
+EXHERA UNIVERSE © 2026<br>
+Yalnızca sanal puanlı eğlence platformudur.
+Gerçek para kullanılmaz.
+</footer>
 
 <script>
+/* ORTAK SANAL PUAN SİSTEMİ */
+
+let points=Number(localStorage.getItem("exh_points"));
+
+if(!Number.isFinite(points) || points<0){
+ points=Number(localStorage.getItem("exh_olympus_points"));
+ if(!Number.isFinite(points) || points<0) points=1000;
+}
+
+function savePoints(){
+ localStorage.setItem("exh_points",points);
+ localStorage.setItem("exh_olympus_points",points);
+ document.getElementById("balance").textContent=points;
+}
+savePoints();
+
+function addPoints(amount){
+ points+=amount;
+ savePoints();
+}
+
+function spendPoints(amount){
+ if(points<amount)return false;
+ points-=amount;
+ savePoints();
+ return true;
+}
+
+/* SAYFA GEÇİŞİ */
+
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>{
+  s.classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+/* GÜNLÜK ÖDÜL */
+
+function dailyBonus(){
+ const today=new Date().toLocaleDateString("tr-TR");
+ if(localStorage.getItem("exh_daily")===today){
+  document.getElementById("daily-message").textContent="Bugünkü ödülünü zaten aldın.";
+  return;
+ }
+ addPoints(100);
+ localStorage.setItem("exh_daily",today);
+ document.getElementById("daily-message").textContent="100 sanal puan kazandın!";
+}
+
+/* OLYMPUS SLOT */
+
+const symbols=["⚡","💎","👑","🏛️","🔱","🌩️","⭐","🔥"];
+let board=[];
+
+function randomSymbol(){
+ return symbols[Math.floor(Math.random()*symbols.length)];
+}
+
+function drawSlot(){
+ const grid=document.getElementById("slot-grid");
+ grid.innerHTML="";
+ board.forEach(s=>{
+  const cell=document.createElement("div");
+  cell.className="slot-cell";
+  cell.textContent=s;
+  grid.appendChild(cell);
+ });
+}
+
+function newBoard(){
+ board=Array.from({length:30},randomSymbol);
+ drawSlot();
+}
+
+function getWinningGroup(){
+ const visited=new Set();
+ let best=[];
+
+ for(let i=0;i<30;i++){
+  if(visited.has(i))continue;
+
+  const symbol=board[i];
+  const stack=[i];
+  const group=[];
+  visited.add(i);
+
+  while(stack.length){
+   const current=stack.pop();
+   group.push(current);
+
+   const row=Math.floor(current/6);
+   const col=current%6;
+   const neighbors=[
+    row>0?current-6:-1,
+    row<4?current+6:-1,
+    col>0?current-1:-1,
+    col<5?current+1:-1
+   ];
+
+   neighbors.forEach(n=>{
+    if(n>=0 && !visited.has(n) && board[n]===symbol){
+     visited.add(n);
+     stack.push(n);
+    }
+   });
+  }
+
+  if(group.length>=5 && group.length>best.length){
+   best=group;
+  }
+ }
+ return best;
+}
+
+function tumble(group){
+ const removed=new Set(group);
+
+ for(let col=0;col<6;col++){
+  const remaining=[];
+  for(let row=4;row>=0;row--){
+   const index=row*6+col;
+   if(!removed.has(index)){
+    remaining.push(board[index]);
+   }
+  }
+
+  while(remaining.length<5){
+   remaining.push(randomSymbol());
+  }
+
+  for(let row=4;row>=0;row--){
+   board[row*6+col]=remaining[4-row];
+  }
+ }
+}
+
+let spinning=false;
+
+async function spinSlot(){
+ if(spinning)return;
+
+ if(!spendPoints(10)){
+  document.getElementById("slot-result").textContent="Yeterli sanal puanın yok!";
+  return;
+ }
+
+ spinning=true;
+ const button=document.getElementById("spin-button");
+ const result=document.getElementById("slot-result");
+ button.disabled=true;
+
+ result.textContent="⚡ Zeus makaraları döndürüyor...";
+
+ for(let i=0;i<8;i++){
+  board=Array.from({length:30},randomSymbol);
+  drawSlot();
+  await new Promise(r=>setTimeout(r,100));
+ }
+
+ let total=0;
+ let multiplier=1;
+ let rounds=0;
+
+ while(rounds<5){
+  const group=getWinningGroup();
+  if(group.length<5)break;
+
+  rounds++;
+  multiplier=rounds;
+  const reward=group.length*5*multiplier;
+  total+=reward;
+
+  group.forEach(index=>{
+   document.querySelectorAll(".slot-cell")[index].classList.add("win");
+  });
+
+  result.textContent="⚡ "+group.length+
+   " sembol eşleşti! x"+multiplier+
+   " | +"+reward+" sanal puan";
+
+  await new Promise(r=>setTimeout(r,550));
+
+  tumble(group);
+  drawSlot();
+
+  await new Promise(r=>setTimeout(r,250));
+ }
+
+ if(total>0){
+  addPoints(total);
+  result.textContent="🏆 ZEUS'UN GÜCÜ! +"+total+" sanal puan!";
+ }else{
+  result.textContent="Bu turda eşleşme olmadı. Tekrar dene!";
+ }
+
+ spinning=false;
+ button.disabled=false;
+}
+
+/* HAFIZA OYUNU */
+
+const memorySymbols=["💎","⚡","👑","🔥","🌙","⭐","🔱","💜"];
+let memoryCards=[];
+let selected=[];
+let matched=0;
+let memoryLocked=false;
+let memoryRewarded=false;
+
+function startMemory(){
+ memoryCards=[...memorySymbols,...memorySymbols]
+  .sort(()=>Math.random()-.5);
+
+ selected=[];
+ matched=0;
+ memoryLocked=false;
+ memoryRewarded=false;
+
+ const grid=document.getElementById("memory-grid");
+ grid.innerHTML="";
+
+ memoryCards.forEach((symbol,index)=>{
+  const button=document.createElement("button");
+  button.className="memory-card";
+  button.textContent="?";
+  button.onclick=()=>flipMemory(index,button);
+  grid.appendChild(button);
+ });
+
+ document.getElementById("memory-result").textContent="";
+}
+
+function flipMemory(index,button){
+ if(memoryLocked || button.dataset.done || selected.includes(index))return;
+
+ button.textContent=memoryCards[index];
+ selected.push(index);
+
+ if(selected.length===2){
+  memoryLocked=true;
+  const buttons=document.querySelectorAll(".memory-card");
+  const [a,b]=selected;
+
+  if(memoryCards[a]===memoryCards[b]){
+   buttons[a].dataset.done="1";
+   buttons[b].dataset.done="1";
+   matched+=2;
+   selected=[];
+   memoryLocked=false;
+
+   if(matched===16 && !memoryRewarded){
+    memoryRewarded=true;
+    addPoints(30);
+    document.getElementById("memory-result").textContent=
+     "Tebrikler! 30 sanal puan kazandın!";
+   }
+  }else{
+   setTimeout(()=>{
+    buttons[a].textContent="?";
+    buttons[b].textContent="?";
+    selected=[];
+    memoryLocked=false;
+   },800);
+  }
+ }
+}
+
+startMemory();
+
+/* SAYI TAHMİNİ */
+
+let secretNumber=Math.floor(Math.random()*10)+1;
+let guessUsed=false;
+
+function guessNumber(){
+ const input=document.getElementById("guess-input");
+ const value=Number(input.value);
+ const output=document.getElementById("guess-result");
+
+ if(guessUsed){
+  output.textContent="Yeni oyun için sayfayı yenile.";
+  return;
+ }
+
+ if(!Number.isInteger(value)||value<1||value>10){
+  output.textContent="1 ile 10 arasında sayı gir.";
+  return;
+ }
+
+ if(value===secretNumber){
+  guessUsed=true;
+  addPoints(10);
+  output.textContent="Bildin! 10 sanal puan kazandın!";
+ }else{
+  output.textContent="Olmadı! Doğru sayı: "+secretNumber;
+  guessUsed=true;
+ }
+}
+
+/* REFLEKS */
+
+let reflexTimer=null;
+let reflexReady=false;
+let reflexStartTime=0;
+
+function reflexStart(){
+ const button=document.getElementById("reflex-button");
+ const output=document.getElementById("reflex-result");
+
+ clearTimeout(reflexTimer);
+ reflexReady=false;
+ button.textContent="BEKLE...";
+ button.style.background="#b43c50";
+ output.textContent="Yeşil olmasını bekle!";
+
+ reflexTimer=setTimeout(()=>{
+  reflexReady=true;
+  reflexStartTime=performance.now();
+  button.textContent="ŞİMDİ TIKLA!";
+  button.style.background="#20a45b";
+ },1500+Math.random()*3000);
+
+ button.onclick=reflexClick;
+}
+
+function reflexClick(){
+ const button=document.getElementById("reflex-button");
+ const output=document.getElementById("reflex-result");
+
+ if(!reflexReady){
+  clearTimeout(reflexTimer);
+  button.textContent="Başlat";
+  button.style.background="";
+  output.textContent="Erken tıkladın! Tekrar dene.";
+  button.onclick=reflexStart;
+  return;
+ }
+
+ const time=Math.round(performance.now()-reflexStartTime);
+ reflexReady=false;
+ button.textContent="Başlat";
+ button.style.background="";
+ button.onclick=reflexStart;
+
+ if(time<450){
+  addPoints(15);
+  output.textContent=time+" ms! Harika! 15 sanal puan kazandın.";
+ }else{
+  output.textContent=time+" ms. Biraz daha hızlı ol!";
+ }
+}
+
+/* 1000 OYUN KATALOĞU */
+
 const categories=[
-["Slot",200,"🎰"],["Hafıza",150,"🧠"],["Bulmaca",150,"🧩"],
-["Refleks",100,"⚡"],["Tahmin",100,"🎯"],["Kart",100,"🃏"],
-["Zar",100,"🎲"],["Macera",100,"🏆"]
+ {name:"Slot",count:200,prefix:"EXHERA Slot"},
+ {name:"Hafıza",count:150,prefix:"Hafıza Ustası"},
+ {name:"Bulmaca",count:150,prefix:"Zihin Labirenti"},
+ {name:"Refleks",count:100,prefix:"Refleks Arenası"},
+ {name:"Tahmin",count:100,prefix:"Sayı Avı"},
+ {name:"Kart",count:100,prefix:"Kart Düellosu"},
+ {name:"Zar",count:100,prefix:"Şanslı Zar"},
+ {name:"Macera",count:100,prefix:"Gizemli Dünya"}
 ];
-const names={
-Slot:["Neon","Galaxy","Diamond","Fire","Crystal","Royal","Cosmic","Magic"],
-Hafıza:["Sembol","Renk","Emoji","Kristal","Hayvan","Uzay","Sayı","Şekil"],
-Bulmaca:["Zihin","Kare","Rakam","Labirent","Mantık","Kelime","Desen","Geometri"],
-Refleks:["Hız","Dokun","Renk","Zaman","Hedef","Parmak","Işık","Turbo"],
-Tahmin:["Gizli Sayı","Renk Tahmini","Şifre","Hedef","Sembol","Sayı Avı","Gizem","Dedektif"],
-Kart:["Sembol Kartı","Eşleşme","Renk Kartı","Hafıza Kartı","Kral","Kraliçe","Joker","As"],
-Zar:["Zar Dünyası","Altı Yüz","Şans Küpü","Renkli Zar","Sayı Küpü","Mini Zar","Mega Zar","Kristal Zar"],
-Macera:["Kayıp Şehir","Uzay Yolu","Gizemli Ada","Kristal Mağara","Orman","Kale","Gökyüzü","Antik Dünya"]
-};
-const playable={1:"memory",2:"guess",3:"reflex"};
-let games=[];
-let id=0;
-categories.forEach(([cat,total,icon])=>{
- for(let i=1;i<=total;i++){
-  id++;
-  let list=names[cat];
-  let name=list[(i-1)%list.length];
-  games.push({
-   id,cat,icon,
-   name:"EXHERA "+name+" "+String(i).padStart(3,"0"),
-   playable:!!playable[id]
+
+let catalog=[];
+
+categories.forEach(category=>{
+ for(let i=1;i<=category.count;i++){
+  catalog.push({
+   name:category.prefix+" "+String(i).padStart(3,"0"),
+   category:category.name
   });
  }
 });
-function render(){
- let q=document.getElementById("search").value.toLocaleLowerCase("tr");
- let c=document.getElementById("category").value;
- let list=games.filter(g=>
- (c==="Tümü"||g.cat===c)&&g.name.toLocaleLowerCase("tr").includes(q)
- );
- document.getElementById("count").textContent=list.length+" oyun gösteriliyor / 1000";
- document.getElementById("games").innerHTML=list.map(g=>`
- <div class="game">
- <div class="icon">${g.icon}</div>
- <h3>${g.name}</h3>
- <p>${g.cat}</p>
- ${g.playable?
- `<button onclick="openGame(${g.id})">OYNA</button>`:
- `<span class="status">YAKINDA EKLENECEK</span>`}
- </div>`).join("");
-}
-let points=Number(localStorage.getItem("exheraPoints"));
-if(!Number.isFinite(points))points=1000;
-function update(){
- document.getElementById("points").textContent=points;
- document.getElementById("profilePoints").textContent=points+" P";
- localStorage.setItem("exheraPoints",points);
-}
-update();
-function daily(){
- let today=new Date().toDateString();
- if(localStorage.getItem("exheraDaily")===today)return alert("Bugünkü ödülünü aldın!");
- points+=100;localStorage.setItem("exheraDaily",today);update();
- alert("100 sanal puan kazandın!");
-}
-function hide(){
- document.querySelectorAll(".panel").forEach(x=>x.style.display="none");
-}
-function profile(){
- hide();document.getElementById("profile").style.display="block";
- document.getElementById("profile").scrollIntoView();
-}
-function openGame(id){
- hide();
- if(id===1)startMemory();
- if(id===2)startGuess();
- if(id===3)startReflex();
-}
-let first=null,lock=false,matches=0;
-function startMemory(){
- let p=document.getElementById("memory");
- p.style.display="block";p.scrollIntoView();
- let symbols=["🍒","⭐","💎","🍀","🔥","🌙","🎯","👑"];
- let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
- let board=document.getElementById("memoryBoard");
- board.innerHTML="";first=null;lock=false;matches=0;
- document.getElementById("memoryStatus").textContent="Eşleşen kartları bul!";
- deck.forEach(s=>{
-  let el=document.createElement("div");el.className="card";
-  el.textContent="?";el.dataset.symbol=s;
-  el.onclick=()=>flip(el);board.appendChild(el);
+
+function renderCatalog(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+
+ const filtered=catalog.filter(game=>{
+  return game.name.toLowerCase().includes(search) &&
+   (category==="Hepsi" || game.category===category);
+ });
+
+ document.getElementById("game-count").textContent=
+  filtered.length+" oyun bulundu.";
+
+ const container=document.getElementById("games");
+ container.innerHTML="";
+
+ filtered.forEach(game=>{
+  const card=document.createElement("div");
+  card.className="game";
+
+  const title=document.createElement("strong");
+  title.textContent=game.name;
+
+  const type=document.createElement("small");
+  type.textContent=game.category;
+
+  const status=document.createElement("div");
+  status.textContent="Yakında";
+
+  card.append(title,document.createElement("br"),type,status);
+  container.appendChild(card);
  });
 }
-function flip(el){
- if(lock||el.textContent!=="?")return;
- el.textContent=el.dataset.symbol;
- if(!first){first=el;return}
- if(first.dataset.symbol===el.dataset.symbol){
-  first=null;matches++;
-  if(matches===8){points+=30;update();document.getElementById("memoryStatus").textContent="Kazandın! +30 P";}
- }else{
-  lock=true;let old=first;first=null;
-  setTimeout(()=>{old.textContent="?";el.textContent="?";lock=false},700);
- }
-}
-let secret;
-function startGuess(){
- hide();document.getElementById("guess").style.display="block";
- document.getElementById("guess").scrollIntoView();
- secret=Math.floor(Math.random()*10)+1;
- document.getElementById("guessInput").value="";
- document.getElementById("guessStatus").textContent="Yeni sayı seçildi!";
-}
-function checkGuess(){
- let n=Number(document.getElementById("guessInput").value);
- let s=document.getElementById("guessStatus");
- if(n===secret){points+=10;update();s.textContent="Doğru! +10 P. Yeni oyun başlatabilirsin."}
- else s.textContent=n<secret?"Daha büyük!":"Daha küçük!";
-}
-let timer,ready=false,started=0,finished=false;
-function startReflex(){
- hide();document.getElementById("reflex").style.display="block";
- document.getElementById("reflex").scrollIntoView();
- ready=false;finished=false;
- document.getElementById("reflexStatus").textContent="Hazır ol...";
- document.getElementById("reflexButton").textContent="BEKLE";
- timer=setTimeout(()=>{
-  ready=true;started=Date.now();
-  document.getElementById("reflexButton").textContent="ŞİMDİ DOKUN!";
- },1500+Math.random()*2500);
-}
-function reflexClick(){
- if(ready){
-  let ms=Date.now()-started;ready=false;finished=true;
-  clearTimeout(timer);
-  if(ms<450){points+=15;update()}
-  document.getElementById("reflexStatus").textContent=ms+" ms! "+(ms<450?"+15 P kazandın!":"Biraz daha hızlı ol!");
-  document.getElementById("reflexButton").textContent="TEKRAR OYNA";
- }else if(!finished){
-  clearTimeout(timer);finished=true;
-  document.getElementById("reflexStatus").textContent="Çok erken! Tekrar dene.";
-  document.getElementById("reflexButton").textContent="TEKRAR OYNA";
- }else startReflex();
-}
-render();
+
+renderCatalog();
+newBoard();
 </script>
+
 </body>
 </html>
