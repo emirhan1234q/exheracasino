@@ -2,256 +2,237 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXHERA UNIVERSE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080711;color:white;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#100d1d;border-bottom:1px solid #302044;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:900;color:#c77dff;letter-spacing:3px}
-button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(90deg,#812cff,#c13cff);color:white;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.97)}
-.container{max-width:1100px;margin:auto;padding:25px 18px}
-.hero{padding:45px 25px;border-radius:24px;background:radial-gradient(circle at 80% 20%,#512080,#171027 55%,#100d1d);border:1px solid #6e39a0}
-.hero h1{font-size:42px;margin:0 0 12px}
-.hero p{color:#d6c7e8;line-height:1.6}
-.balance{margin-top:25px;padding:20px;background:#171225;border:1px solid #49305f;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.points{font-size:27px;color:#d69aff;font-weight:bold}
-.section-title{margin:35px 0 18px;font-size:23px}
-.categories,.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.category,.game{background:#151222;border:1px solid #302441;border-radius:17px;padding:18px;text-align:center}
-.category{color:#d7b4ff;font-weight:bold}
-.game{transition:.2s}
-.game:hover{border-color:#b65aff;transform:translateY(-3px)}
-.game .icon{font-size:38px;margin-bottom:12px}
-.game h3{margin:5px 0}
-.game p{font-size:13px;color:#aaa;min-height:32px}
-.panel{display:none;margin-top:25px;padding:22px;background:#171225;border:1px solid #70409a;border-radius:18px;text-align:center}
-.panel input{padding:12px;width:100px;border-radius:9px;border:1px solid #8e54b5;background:#090713;color:white;text-align:center}
-#memoryBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:330px;margin:20px auto}
-.card{height:65px;font-size:25px;background:#302044;border-radius:10px;display:grid;place-items:center;cursor:pointer}
-footer{text-align:center;color:#82758f;padding:35px 15px;font-size:12px}
-.small{font-size:12px;color:#998ba9}
+body{margin:0;background:#090711;color:white;font-family:Arial}
+header{padding:20px;background:#171023;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:26px;font-weight:bold;color:#c77dff;letter-spacing:3px}
+button,select,input{padding:12px;border:0;border-radius:10px}
+button{background:#922eff;color:white;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{padding:35px 20px;border-radius:20px;background:linear-gradient(120deg,#37135d,#130d25);border:1px solid #7136a0}
+.hero h1{font-size:38px;margin:10px 0}
+.balance,.filters{background:#171223;padding:18px;border-radius:15px;margin:18px 0}
+.balance strong{font-size:26px;color:#d39aff}
+input,select{background:#282036;color:white;margin:5px;max-width:100%}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.game{background:#171223;padding:17px;border:1px solid #342347;border-radius:15px;text-align:center}
+.game .icon{font-size:35px}
+.game h3{font-size:16px}
+.game p{font-size:12px;color:#aaa}
+.game button{width:100%}
+.status{color:#d29bff;font-size:12px}
+.panel{display:none;background:#171223;padding:20px;border-radius:15px;margin-top:20px;text-align:center}
+#memoryBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:20px auto}
+.card{background:#38234e;padding:18px;font-size:24px;border-radius:8px;cursor:pointer}
+footer{text-align:center;padding:30px;color:#9989a8}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">EXHERA</div>
-<button onclick="showProfile()">👤 Profilim</button>
+<button onclick="profile()">PROFİL</button>
 </header>
-
-<div class="container">
+<main>
 <section class="hero">
 <p>WELCOME TO EXHERA UNIVERSE</p>
-<h1>OYUNUN YENİ EVRENİ</h1>
-<p>Keşfet, oyna, görevleri tamamla ve EXHERA evreninde eğlen.</p>
-<button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">OYUNLARI KEŞFET</button>
+<h1>1000 OYUNLUK EVREN</h1>
+<p>Keşfet. Oyna. Eğlen. Kendi EXHERA maceranı başlat.</p>
+<button onclick="document.getElementById('catalog').scrollIntoView()">OYUNLARI KEŞFET</button>
 </section>
 
 <div class="balance">
-<div>
-<div class="small">SANAL PUAN BAKİYEN</div>
-<div class="points"><span id="points">1000</span> P</div>
-</div>
-<button onclick="dailyReward()">🎁 Günlük 100 Puan</button>
+SANAL PUANIN<br><strong id="points">1000</strong> P
+<br><br><button onclick="daily()">GÜNLÜK 100 PUAN</button>
 </div>
 
-<h2 class="section-title">🎮 Oyun Kategorileri</h2>
-<div class="categories">
-<div class="category">🧠 Hafıza</div>
-<div class="category">⚡ Refleks</div>
-<div class="category">🔢 Bulmaca</div>
-<div class="category">🎯 Tahmin</div>
+<h2>🎮 Oyun Kataloğu</h2>
+<div class="filters" id="catalog">
+<input id="search" placeholder="Oyun ara..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="Tümü">Tüm kategoriler</option>
+<option>Slot</option><option>Hafıza</option><option>Bulmaca</option>
+<option>Refleks</option><option>Tahmin</option><option>Kart</option>
+<option>Zar</option><option>Macera</option>
+</select>
+<p id="count"></p>
 </div>
 
-<h2 class="section-title" id="games">🔥 EXHERA Oyunları</h2>
-<div class="games">
-<div class="game">
-<div class="icon">🧠</div>
-<h3>Hafıza Ustası</h3>
-<p>Eşleşen kartları bul.</p>
-<button onclick="openMemory()">OYNA</button>
-</div>
-<div class="game">
-<div class="icon">🔢</div>
-<h3>Sayı Avı</h3>
-<p>Gizli sayıyı tahmin et.</p>
-<button onclick="openGuess()">OYNA</button>
-</div>
-<div class="game">
-<div class="icon">⚡</div>
-<h3>Refleks Arenası</h3>
-<p>Yeşil olduğunda dokun.</p>
-<button onclick="openReflex()">OYNA</button>
-</div>
-</div>
+<div class="games" id="games"></div>
 
 <div class="panel" id="memory">
 <h2>🧠 Hafıza Ustası</h2>
-<p>Aynı sembolleri eşleştir!</p>
 <div id="memoryBoard"></div>
-<p id="memoryStatus">Kartları açmaya başla.</p>
-<button onclick="openMemory()">Yeniden Başlat</button>
+<p id="memoryStatus"></p>
+<button onclick="startMemory()">YENİDEN OYNA</button>
 </div>
 
 <div class="panel" id="guess">
 <h2>🔢 Sayı Avı</h2>
-<p>1 ile 10 arasında gizli sayıyı bul.</p>
-<input type="number" id="guessInput" min="1" max="10">
+<p>1 ile 10 arasında bir sayı tahmin et.</p>
+<input id="guessInput" type="number" min="1" max="10">
 <button onclick="checkGuess()">TAHMİN ET</button>
 <p id="guessStatus"></p>
 </div>
 
 <div class="panel" id="reflex">
 <h2>⚡ Refleks Arenası</h2>
-<p id="reflexStatus">Başlat'a bas. Yeşil olduğunda hemen dokun!</p>
-<button id="reflexButton" onclick="startReflex()">BAŞLAT</button>
+<p id="reflexStatus">Başlat'a bas ve yeşili bekle.</p>
+<button id="reflexButton" onclick="reflexClick()">BAŞLAT</button>
 </div>
 
 <div class="panel" id="profile">
-<h2>👤 EXHERA Profilim</h2>
-<p>Oyuncu: <b>EXHERA Üyesi</b></p>
-<p>Sanal puanın: <b id="profilePoints">1000</b> P</p>
-<p class="small">Puanlar yalnızca bu eğlence demosunda kullanılır.</p>
+<h2>👤 EXHERA PROFİLİ</h2>
+<p>Sanal puanın: <strong id="profilePoints"></strong></p>
+<p>Oyun kataloğu: 1000 oyun</p>
 </div>
-</div>
-
-<footer>
-EXHERA UNIVERSE © 2026<br><br>
-Sadece eğlence amaçlı sanal puan sistemi. Gerçek para değeri yoktur.
-</footer>
+</main>
+<footer>EXHERA UNIVERSE © 2026<br>Sadece sanal puan ve eğlence amaçlıdır.</footer>
 
 <script>
+const categories=[
+["Slot",200,"🎰"],["Hafıza",150,"🧠"],["Bulmaca",150,"🧩"],
+["Refleks",100,"⚡"],["Tahmin",100,"🎯"],["Kart",100,"🃏"],
+["Zar",100,"🎲"],["Macera",100,"🏆"]
+];
+const names={
+Slot:["Neon","Galaxy","Diamond","Fire","Crystal","Royal","Cosmic","Magic"],
+Hafıza:["Sembol","Renk","Emoji","Kristal","Hayvan","Uzay","Sayı","Şekil"],
+Bulmaca:["Zihin","Kare","Rakam","Labirent","Mantık","Kelime","Desen","Geometri"],
+Refleks:["Hız","Dokun","Renk","Zaman","Hedef","Parmak","Işık","Turbo"],
+Tahmin:["Gizli Sayı","Renk Tahmini","Şifre","Hedef","Sembol","Sayı Avı","Gizem","Dedektif"],
+Kart:["Sembol Kartı","Eşleşme","Renk Kartı","Hafıza Kartı","Kral","Kraliçe","Joker","As"],
+Zar:["Zar Dünyası","Altı Yüz","Şans Küpü","Renkli Zar","Sayı Küpü","Mini Zar","Mega Zar","Kristal Zar"],
+Macera:["Kayıp Şehir","Uzay Yolu","Gizemli Ada","Kristal Mağara","Orman","Kale","Gökyüzü","Antik Dünya"]
+};
+const playable={1:"memory",2:"guess",3:"reflex"};
+let games=[];
+let id=0;
+categories.forEach(([cat,total,icon])=>{
+ for(let i=1;i<=total;i++){
+  id++;
+  let list=names[cat];
+  let name=list[(i-1)%list.length];
+  games.push({
+   id,cat,icon,
+   name:"EXHERA "+name+" "+String(i).padStart(3,"0"),
+   playable:!!playable[id]
+  });
+ }
+});
+function render(){
+ let q=document.getElementById("search").value.toLocaleLowerCase("tr");
+ let c=document.getElementById("category").value;
+ let list=games.filter(g=>
+ (c==="Tümü"||g.cat===c)&&g.name.toLocaleLowerCase("tr").includes(q)
+ );
+ document.getElementById("count").textContent=list.length+" oyun gösteriliyor / 1000";
+ document.getElementById("games").innerHTML=list.map(g=>`
+ <div class="game">
+ <div class="icon">${g.icon}</div>
+ <h3>${g.name}</h3>
+ <p>${g.cat}</p>
+ ${g.playable?
+ `<button onclick="openGame(${g.id})">OYNA</button>`:
+ `<span class="status">YAKINDA EKLENECEK</span>`}
+ </div>`).join("");
+}
 let points=Number(localStorage.getItem("exheraPoints"));
-if(!Number.isFinite(points)) points=1000;
-
+if(!Number.isFinite(points))points=1000;
 function update(){
  document.getElementById("points").textContent=points;
- document.getElementById("profilePoints").textContent=points;
+ document.getElementById("profilePoints").textContent=points+" P";
  localStorage.setItem("exheraPoints",points);
 }
 update();
-
-function dailyReward(){
+function daily(){
  let today=new Date().toDateString();
- if(localStorage.getItem("exheraDaily")===today){
-  alert("Günlük ödülünü bugün zaten aldın!");
-  return;
- }
- points+=100;
- localStorage.setItem("exheraDaily",today);
- update();
- alert("Tebrikler! 100 sanal puan kazandın 💜");
+ if(localStorage.getItem("exheraDaily")===today)return alert("Bugünkü ödülünü aldın!");
+ points+=100;localStorage.setItem("exheraDaily",today);update();
+ alert("100 sanal puan kazandın!");
 }
-
-function hidePanels(){
- document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
+function hide(){
+ document.querySelectorAll(".panel").forEach(x=>x.style.display="none");
 }
-function showProfile(){
- hidePanels();
- document.getElementById("profile").style.display="block";
+function profile(){
+ hide();document.getElementById("profile").style.display="block";
+ document.getElementById("profile").scrollIntoView();
 }
-function showPanel(id){
- hidePanels();
- document.getElementById(id).style.display="block";
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
+function openGame(id){
+ hide();
+ if(id===1)startMemory();
+ if(id===2)startGuess();
+ if(id===3)startReflex();
 }
-
-let symbols=["🍒","⭐","💎","🍀","🔥","🌙","🎯","👑"];
 let first=null,lock=false,matches=0;
-function openMemory(){
- showPanel("memory");
- let board=document.getElementById("memoryBoard");
- board.innerHTML="";
- matches=0;first=null;lock=false;
+function startMemory(){
+ let p=document.getElementById("memory");
+ p.style.display="block";p.scrollIntoView();
+ let symbols=["🍒","⭐","💎","🍀","🔥","🌙","🎯","👑"];
  let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
- deck.forEach((s,i)=>{
-  let c=document.createElement("div");
-  c.className="card";c.textContent="?";
-  c.dataset.symbol=s;c.dataset.index=i;
-  c.onclick=()=>flip(c);
-  board.appendChild(c);
+ let board=document.getElementById("memoryBoard");
+ board.innerHTML="";first=null;lock=false;matches=0;
+ document.getElementById("memoryStatus").textContent="Eşleşen kartları bul!";
+ deck.forEach(s=>{
+  let el=document.createElement("div");el.className="card";
+  el.textContent="?";el.dataset.symbol=s;
+  el.onclick=()=>flip(el);board.appendChild(el);
  });
- document.getElementById("memoryStatus").textContent="Kartları eşleştir!";
 }
-function flip(c){
- if(lock||c.textContent!=="?")return;
- c.textContent=c.dataset.symbol;
- if(!first){first=c;return}
- if(first.dataset.symbol===c.dataset.symbol){
-  matches++;first=null;
-  if(matches===8){
-   points+=30;update();
-   document.getElementById("memoryStatus").textContent="Kazandın! 30 sanal puan 💜";
-  }
+function flip(el){
+ if(lock||el.textContent!=="?")return;
+ el.textContent=el.dataset.symbol;
+ if(!first){first=el;return}
+ if(first.dataset.symbol===el.dataset.symbol){
+  first=null;matches++;
+  if(matches===8){points+=30;update();document.getElementById("memoryStatus").textContent="Kazandın! +30 P";}
  }else{
-  lock=true;
-  let old=first;first=null;
-  setTimeout(()=>{old.textContent="?";c.textContent="?";lock=false},700);
+  lock=true;let old=first;first=null;
+  setTimeout(()=>{old.textContent="?";el.textContent="?";lock=false},700);
  }
 }
-
-let secret=0,guessed=false;
-function openGuess(){
- showPanel("guess");
+let secret;
+function startGuess(){
+ hide();document.getElementById("guess").style.display="block";
+ document.getElementById("guess").scrollIntoView();
  secret=Math.floor(Math.random()*10)+1;
- guessed=false;
  document.getElementById("guessInput").value="";
- document.getElementById("guessStatus").textContent="Bir sayı seç!";
+ document.getElementById("guessStatus").textContent="Yeni sayı seçildi!";
 }
 function checkGuess(){
- if(guessed)return;
  let n=Number(document.getElementById("guessInput").value);
- if(!Number.isInteger(n)||n<1||n>10){
-  document.getElementById("guessStatus").textContent="1 ile 10 arasında sayı gir.";
-  return;
- }
- if(n===secret){
-  guessed=true;points+=10;update();
-  document.getElementById("guessStatus").textContent="Doğru! 10 sanal puan kazandın!";
- }else{
-  document.getElementById("guessStatus").textContent=n<secret?"Daha büyük bir sayı dene.":"Daha küçük bir sayı dene.";
- }
+ let s=document.getElementById("guessStatus");
+ if(n===secret){points+=10;update();s.textContent="Doğru! +10 P. Yeni oyun başlatabilirsin."}
+ else s.textContent=n<secret?"Daha büyük!":"Daha küçük!";
 }
-
-let reflexTimer=null,ready=false,startTime=0,done=false;
-function openReflex(){
- showPanel("reflex");
- document.getElementById("reflexStatus").textContent="Başlat'a bas ve yeşili bekle.";
- document.getElementById("reflexButton").textContent="BAŞLAT";
- ready=false;done=false;
-}
+let timer,ready=false,started=0,finished=false;
 function startReflex(){
- let b=document.getElementById("reflexButton");
- let s=document.getElementById("reflexStatus");
- if(ready){
-  let ms=Date.now()-startTime;
-  ready=false;done=true;
-  clearTimeout(reflexTimer);
-  b.style.background="";b.textContent="TEKRAR DENE";
-  if(ms<450){points+=15;update();s.textContent=ms+" ms! Harika refleks! +15 P";}
-  else{s.textContent=ms+" ms. Biraz daha hızlan!";}
-  return;
- }
- if(!done&&b.textContent==="BEKLE...")return;
- done=false;ready=false;b.textContent="BEKLE...";
- b.style.background="#a33";
- s.textContent="Yeşil olmasını bekle...";
- reflexTimer=setTimeout(()=>{
-  ready=true;startTime=Date.now();
-  b.style.background="#16a05a";b.textContent="ŞİMDİ DOKUN!";
-  s.textContent="HAYDİ!";
- },1000+Math.random()*3000);
+ hide();document.getElementById("reflex").style.display="block";
+ document.getElementById("reflex").scrollIntoView();
+ ready=false;finished=false;
+ document.getElementById("reflexStatus").textContent="Hazır ol...";
+ document.getElementById("reflexButton").textContent="BEKLE";
+ timer=setTimeout(()=>{
+  ready=true;started=Date.now();
+  document.getElementById("reflexButton").textContent="ŞİMDİ DOKUN!";
+ },1500+Math.random()*2500);
 }
-document.getElementById("reflexButton").addEventListener("click",()=>{
- let b=document.getElementById("reflexButton");
- if(b.textContent==="BEKLE..."&&!ready){
-  clearTimeout(reflexTimer);done=true;
-  b.textContent="TEKRAR DENE";b.style.background="";
+function reflexClick(){
+ if(ready){
+  let ms=Date.now()-started;ready=false;finished=true;
+  clearTimeout(timer);
+  if(ms<450){points+=15;update()}
+  document.getElementById("reflexStatus").textContent=ms+" ms! "+(ms<450?"+15 P kazandın!":"Biraz daha hızlı ol!");
+  document.getElementById("reflexButton").textContent="TEKRAR OYNA";
+ }else if(!finished){
+  clearTimeout(timer);finished=true;
   document.getElementById("reflexStatus").textContent="Çok erken! Tekrar dene.";
- }
-});
+  document.getElementById("reflexButton").textContent="TEKRAR OYNA";
+ }else startReflex();
+}
+render();
 </script>
 </body>
 </html>
