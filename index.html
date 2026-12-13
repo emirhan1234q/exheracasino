@@ -6,88 +6,103 @@
 <title>EXHERA CASINO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090610;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:#130b20;border-bottom:2px solid #9b35ff}
-.logo{font-size:34px;font-weight:900;color:#c77bff;text-shadow:0 0 20px #a000ff}
-header p{color:#aaa}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px}
-button{border:0;border-radius:9px;padding:12px 17px;background:#7624b8;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#a43cff}
+body{margin:0;background:#080510;color:#fff;font-family:Arial,sans-serif}
+header{padding:28px 15px;text-align:center;background:linear-gradient(120deg,#160725,#310d4b,#10071c);border-bottom:2px solid #a43cff}
+.logo{font-size:36px;font-weight:900;letter-spacing:3px;color:#d59aff;text-shadow:0 0 15px #a000ff,0 0 30px #7200bd}
+header p{color:#c9b5d8}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#100a19;position:sticky;top:0;z-index:5}
+button{background:linear-gradient(120deg,#7024a9,#a33ce0);color:white;border:1px solid #c27bff;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.2)}
 button:disabled{opacity:.4}
-main{max-width:850px;margin:auto;padding:15px}
-.card{background:#170e23;border:1px solid #54247b;border-radius:15px;padding:20px;margin:15px 0;box-shadow:0 0 18px #250d38}
-h2{color:#cf91ff}
-.balance{font-size:27px;color:#d49aff;font-weight:bold}
-.slot{font-size:55px;text-align:center;letter-spacing:10px;padding:25px;background:#090610;border-radius:12px;margin:15px 0}
-input{padding:12px;border-radius:8px;border:1px solid #8b42bb;background:#0c0712;color:white;width:100%;margin:8px 0}
+main{max-width:950px;margin:auto;padding:15px}
+.card{background:linear-gradient(145deg,#1a1027,#100a18);border:1px solid #542776;border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 0 18px #260b3c}
+h2{color:#d59aff;margin-top:0}
 .page{display:none}.page.active{display:block}
-.small{color:#aaa;font-size:13px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #382047}
-footer{text-align:center;padding:25px;color:#777}
+.balance{font-size:30px;font-weight:bold;color:#d8a1ff;text-shadow:0 0 12px #8d29ca}
+.small{font-size:12px;color:#a99bb5}
+input{width:100%;padding:13px;margin:8px 0 14px;background:#090610;color:white;border:1px solid #7842a0;border-radius:8px}
+.slot{display:flex;justify-content:center;gap:10px;background:#090610;border:1px solid #7134a0;border-radius:12px;padding:22px 5px;font-size:42px;margin:15px 0}
+.game{text-align:center}
+.row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #382447}
+.badge{display:inline-block;padding:6px 10px;border-radius:20px;background:#53247a;color:#e4c3ff;font-size:12px}
+.history{font-size:14px;color:#d6c7e0;padding:8px 0;border-bottom:1px solid #30203d}
+footer{text-align:center;color:#82748d;padding:25px;font-size:12px}
+.notice{background:#24152f;border-left:3px solid #bd65ff;padding:12px;border-radius:7px;color:#d8c7e4;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">EXHERA CASINO</div>
-<p>Şansını dene • Eğlen • Puanlarını biriktir</p>
+<div class="logo">EXHERA</div>
+<p>CASINO • SANAL EĞLENCE DÜNYASI</p>
 </header>
 
 <nav>
-<button onclick="show('home')">Ana Sayfa</button>
-<button onclick="show('games')">Slot Oyunları</button>
-<button onclick="show('bonus')">Günlük Bonus</button>
-<button onclick="show('tasks')">Görevler</button>
-<button onclick="show('profile')">Profilim</button>
-<button onclick="show('leader')">Liderlik</button>
+<button onclick="showPage('home')">Ana Sayfa</button>
+<button onclick="showPage('games')">🎰 Oyunlar</button>
+<button onclick="showPage('bonus')">🎁 Bonus</button>
+<button onclick="showPage('tasks')">🎯 Görevler</button>
+<button onclick="showPage('profile')">👤 Profil</button>
+<button onclick="showPage('history')">📜 Geçmiş</button>
+<button onclick="showPage('leader')">🏆 Liderlik</button>
 </nav>
 
 <main>
+
 <div class="card">
-<div>TOPLAM SANAL PUANIN</div>
+<div class="small">SANAL PUAN BAKİYESİ</div>
 <div class="balance" id="balance">1000</div>
-<div class="small">Bu puanların gerçek para değeri yoktur.</div>
+<div class="small">⭐ <span id="level">Bronz</span> Üye</div>
 </div>
 
 <section id="home" class="page active">
 <div class="card">
-<h2>EXHERA'ya Hoş Geldin!</h2>
-<p>Yeni oyunlar, günlük ödüller ve eğlenceli görevler seni bekliyor.</p>
-<button onclick="show('games')">Oyunlara Git</button>
+<h2>💜 EXHERA'ya Hoş Geldin!</h2>
+<p>Yeni tasarım, oyunlar ve günlük görevler seni bekliyor.</p>
+<button onclick="showPage('games')">Oyunları Keşfet</button>
 </div>
 <div class="card">
-<h2>🎁 Günün Ödülü</h2>
-<p>Her gün giriş yap ve 100 sanal puan kazan.</p>
-<button onclick="claimDaily()">Ödülünü Al</button>
+<h2>🎁 Günlük Ödül</h2>
+<p>Her gün giriş yaparak 100 sanal puan kazan.</p>
+<button onclick="dailyBonus()">Ödülünü Al</button>
+<p id="homeBonus" class="small"></p>
 </div>
+<div class="card">
+<h2>👑 VIP Sistemi</h2>
+<p>Bronz: 0 puan</p>
+<p>Gümüş: 2.000 puan</p>
+<p>Altın: 5.000 puan</p>
+<p>Elmas: 10.000 puan</p>
+</div>
+<div class="notice">Bu site yalnızca sanal puanlı eğlence demosudur. Gerçek para kullanılmaz.</div>
 </section>
 
 <section id="games" class="page">
-<div class="card">
-<h2>🎰 EXHERA KLASİK</h2>
+<div class="card game">
+<h2>🍒 EXHERA Klasik</h2>
 <div class="slot" id="slot1">🍒 🍋 ⭐</div>
-<button onclick="spin(1)">ÇEVİR - 50 PUAN</button>
+<button onclick="spin(1)">50 SANAL PUANLIK ÇEVİR</button>
 <p id="result1"></p>
 </div>
-<div class="card">
-<h2>💎 EXHERA ELmas</h2>
+<div class="card game">
+<h2>💎 EXHERA Elmas</h2>
 <div class="slot" id="slot2">💎 🍀 💎</div>
-<button onclick="spin(2)">ÇEVİR - 50 PUAN</button>
+<button onclick="spin(2)">50 SANAL PUANLIK ÇEVİR</button>
 <p id="result2"></p>
 </div>
-<div class="card">
-<h2>🔥 EXHERA ATEŞ</h2>
+<div class="card game">
+<h2>🔥 EXHERA Ateş</h2>
 <div class="slot" id="slot3">🔥 🔔 🍒</div>
-<button onclick="spin(3)">ÇEVİR - 50 PUAN</button>
+<button onclick="spin(3)">50 SANAL PUANLIK ÇEVİR</button>
 <p id="result3"></p>
 </div>
 </section>
 
 <section id="bonus" class="page">
 <div class="card">
-<h2>🎁 Günlük Giriş Ödülü</h2>
-<p>Her takvim günü 100 sanal puan alabilirsin.</p>
-<button onclick="claimDaily()">100 PUAN AL</button>
+<h2>🎁 Günlük Bonus</h2>
+<p>Her gün bir kez 100 sanal puan kazanabilirsin.</p>
+<button onclick="dailyBonus()">100 PUAN AL</button>
 <p id="bonusMessage"></p>
 </div>
 </section>
@@ -95,54 +110,96 @@ footer{text-align:center;padding:25px;color:#777}
 <section id="tasks" class="page">
 <div class="card">
 <h2>🎯 Görev Merkezi</h2>
-<div class="row"><span>Profiline bir kullanıcı adı belirle</span><button onclick="claimTask('profile',50)">50 Puan</button></div>
-<div class="row"><span>İlk slot oyununu oyna</span><button onclick="claimTask('game',50)">50 Puan</button></div>
-<div class="row"><span>Günlük bonusunu al</span><button onclick="claimTask('daily',50)">50 Puan</button></div>
-<p class="small">Görev ödülleri bir kez alınabilir.</p>
+<div class="row"><span>Profilini oluştur</span><button onclick="task('profile',50)">50 Puan</button></div>
+<div class="row"><span>İlk oyununu oyna</span><button onclick="task('game',50)">50 Puan</button></div>
+<div class="row"><span>Günlük bonusunu al</span><button onclick="task('daily',50)">50 Puan</button></div>
+<p class="small">Her görevin ödülü bir kez alınabilir.</p>
 </div>
 </section>
 
 <section id="profile" class="page">
 <div class="card">
-<h2>👤 Profilim</h2>
+<h2>👤 Oyuncu Profili</h2>
 <label>Kullanıcı adın</label>
-<input id="username" maxlength="20" placeholder="Kullanıcı adını yaz">
+<input id="username" maxlength="20" placeholder="Bir kullanıcı adı yaz">
 <button onclick="saveProfile()">Profili Kaydet</button>
 <p id="profileMessage"></p>
+<hr style="border-color:#382447">
+<p>Üyelik seviyesi: <b id="profileLevel">Bronz</b></p>
+<p>Toplam oyun: <b id="totalGames">0</b></p>
+<p>Toplam görev: <b id="totalTasks">0</b></p>
+</div>
+</section>
+
+<section id="history" class="page">
+<div class="card">
+<h2>📜 Oyun Geçmişi</h2>
+<div id="historyList">Henüz oyun oynanmadı.</div>
 </div>
 </section>
 
 <section id="leader" class="page">
 <div class="card">
 <h2>🏆 Liderlik Tablosu</h2>
-<p class="small">Bu liste yalnızca bu tarayıcıdaki demo puanlarını gösterir.</p>
+<p class="small">Demo liderlik tablosu. Diğer oyuncular örnek kayıtlardır.</p>
 <div id="leaderboard"></div>
 </div>
 </section>
+
 </main>
 
-<footer>EXHERA CASINO © 2026<br>Yalnızca sanal puanlı eğlence demosudur.</footer>
+<footer>
+EXHERA CASINO © 2026<br>
+Sadece sanal puanlı demo • Gerçek para işlemi yoktur.
+</footer>
 
 <script>
-const symbols=[
-["🍒","🍋","⭐","🔔","💎","🍀"],
-["💎","💎","🍀","⭐","🔔","🍒"],
-["🔥","🔥","🔥","🍒","🔔","⭐"]
-];
-
-let data=JSON.parse(localStorage.getItem("exheraData")||"null")||{
-points:1000,username:"Misafir",lastDaily:"",tasks:[],played:false
+const defaults={
+points:1000,
+username:"Misafir",
+lastDaily:"",
+tasks:[],
+played:0,
+history:[]
 };
 
+let data;
+try{
+data=JSON.parse(localStorage.getItem("exheraV2"))||defaults;
+}catch(e){data=defaults;}
+
 function save(){
-localStorage.setItem("exheraData",JSON.stringify(data));
-document.getElementById("balance").textContent=data.points;
-document.getElementById("username").value=data.username;
-updateLeader();
+localStorage.setItem("exheraV2",JSON.stringify(data));
+render();
 }
 
-function show(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+function render(){
+document.getElementById("balance").textContent=data.points;
+document.getElementById("username").value=data.username;
+let level=getLevel();
+document.getElementById("level").textContent=level;
+document.getElementById("profileLevel").textContent=level;
+document.getElementById("totalGames").textContent=data.played;
+document.getElementById("totalTasks").textContent=data.tasks.length;
+let list=document.getElementById("historyList");
+list.innerHTML=data.history.length?
+data.history.map(x=>`<div class="history">${escapeHTML(x)}</div>`).join(""):
+"Henüz oyun oynanmadı.";
+document.getElementById("leaderboard").innerHTML=
+`<div class="row"><b>${escapeHTML(data.username)}</b><b>${data.points} puan</b></div>
+<div class="row"><span>Demo Oyuncusu</span><span>850 puan</span></div>
+<div class="row"><span>Demo Oyuncusu 2</span><span>700 puan</span></div>`;
+}
+
+function getLevel(){
+if(data.points>=10000)return "💎 Elmas";
+if(data.points>=5000)return "🥇 Altın";
+if(data.points>=2000)return "🥈 Gümüş";
+return "🥉 Bronz";
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 }
 
@@ -152,77 +209,86 @@ document.getElementById("result"+n).textContent="Yeterli sanal puanın yok.";
 return;
 }
 data.points-=50;
-data.played=true;
-let arr=symbols[n-1];
-let a=arr[Math.floor(Math.random()*arr.length)];
-let b=arr[Math.floor(Math.random()*arr.length)];
-let c=arr[Math.floor(Math.random()*arr.length)];
+data.played++;
+let symbols=[
+["🍒","🍋","⭐","🔔","💎","🍀"],
+["💎","🍀","💎","⭐","🔔","🍒"],
+["🔥","🔔","🔥","🍒","⭐","💎"]
+][n-1];
+let a=symbols[Math.floor(Math.random()*symbols.length)];
+let b=symbols[Math.floor(Math.random()*symbols.length)];
+let c=symbols[Math.floor(Math.random()*symbols.length)];
 document.getElementById("slot"+n).textContent=a+" "+b+" "+c;
 let prize=0;
 if(a===b&&b===c)prize=250;
 else if(a===b||b===c||a===c)prize=100;
-if(prize){
 data.points+=prize;
-document.getElementById("result"+n).textContent="Tebrikler! "+prize+" sanal puan kazandın!";
-}else{
-document.getElementById("result"+n).textContent="Bu kez olmadı. Tekrar deneyebilirsin.";
-}
+let message=prize?
+"🎉 "+prize+" sanal puan kazandın!":
+"Bu turda puan kazanamadın.";
+document.getElementById("result"+n).textContent=message;
+data.history.unshift(new Date().toLocaleString("tr-TR")+" — "+a+" "+b+" "+c+" — "+message);
+data.history=data.history.slice(0,30);
 save();
 }
 
-function claimDaily(){
+function dailyBonus(){
 let today=new Date().toLocaleDateString("en-CA");
+let msg=document.getElementById("bonusMessage");
+let home=document.getElementById("homeBonus");
 if(data.lastDaily===today){
-document.getElementById("bonusMessage").textContent="Bugünkü ödülünü zaten aldın.";
+msg.textContent="Bugünkü ödülünü zaten aldın.";
+home.textContent=msg.textContent;
 return;
 }
 data.points+=100;
 data.lastDaily=today;
 save();
-document.getElementById("bonusMessage").textContent="100 sanal puan hesabına eklendi!";
+msg.textContent="🎁 100 sanal puan eklendi!";
+home.textContent=msg.textContent;
 }
 
 function saveProfile(){
 let name=document.getElementById("username").value.trim();
-if(!name)return;
+if(!name){
+document.getElementById("profileMessage").textContent="Bir kullanıcı adı yaz.";
+return;
+}
 data.username=name;
 save();
 document.getElementById("profileMessage").textContent="Profil kaydedildi!";
 }
 
-function claimTask(task,amount){
-if(data.tasks.includes(task)){
-alert("Bu görevin ödülünü zaten aldın.");
+function task(id,amount){
+if(data.tasks.includes(id)){
+alert("Bu görevin ödülünü daha önce aldın.");
 return;
 }
-if(task==="profile"&&data.username==="Misafir"){
+if(id==="profile"&&data.username==="Misafir"){
 alert("Önce profilinden kullanıcı adı belirle.");
 return;
 }
-if(task==="game"&&!data.played){
-alert("Önce bir slot oyunu oyna.");
+if(id==="game"&&data.played===0){
+alert("Önce bir oyun oyna.");
 return;
 }
-if(task==="daily"&&!data.lastDaily){
+if(id==="daily"&&!data.lastDaily){
 alert("Önce günlük bonusunu al.");
 return;
 }
-data.tasks.push(task);
+data.tasks.push(id);
 data.points+=amount;
 save();
 alert(amount+" sanal puan kazandın!");
 }
 
-function updateLeader(){
-let box=document.getElementById("leaderboard");
-if(!box)return;
-box.innerHTML="<div class='row'><b>"+escapeText(data.username)+"</b><b>"+data.points+" puan</b></div><div class='row'><span>Demo Oyuncusu</span><span>850 puan</span></div><div class='row'><span>Demo Oyuncusu 2</span><span>700 puan</span></div>";
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-function escapeText(s){
-return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-save();
+render();
 </script>
 </body>
 </html>
